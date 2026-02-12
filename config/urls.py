@@ -18,5 +18,5 @@ urlpatterns = [
     path("api/v1/", api_v1.urls),
     path("api/v2/", api_v2.urls),
     path("api/v3/", api_v3.urls),
-    path("__debug__/", include("debug_toolbar.urls")),
+    path("silk/", include("silk.urls", namespace="silk")),
 ]
