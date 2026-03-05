@@ -54,7 +54,7 @@ class FileVersion(models.Model):
                 """,
             ),
             pgtrigger.Trigger(
-                name="upsert_annotated_file",
+                name="annotate_file",
                 operation=pgtrigger.Insert | pgtrigger.Update,
                 when=pgtrigger.After,
                 func="""
