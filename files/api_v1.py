@@ -3,6 +3,7 @@ from typing import Optional
 
 from django.db.models import F, Subquery, OuterRef
 from ninja import Router, Schema
+from silk.profiling.profiler import silk_profile
 
 from files.models import File, FileVersion
 
@@ -27,11 +28,13 @@ class FileVersionOut(Schema):
 
 
 @router.get("/", response=list[FileOut])
+@silk_profile(name="v1 list_all_files")
 def list_all_files(request):
     return File.objects.all()
 
 
 @router.get("/by-tags/{tags}", response=list[FileOut])
+@silk_profile(name="v1 list_files by-tags")
 def list_files(request, tags: str):
     tag_list = [t.strip() for t in tags.split(",")]
     latest_version_id = Subquery(
@@ -46,5 +49,6 @@ def list_files(request, tags: str):
 
 
 @router.get("/versions/{version_uuid}", response=FileVersionOut)
+@silk_profile(name="v1 get_file_version")
 def get_file_version(request, version_uuid: UUID):
     return FileVersion.objects.get(uuid=version_uuid)

@@ -7,7 +7,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('files', '0001_initial'),
     ]
@@ -16,10 +15,16 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='file',
             name='latest_version',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='+', to='files.fileversion'),
+            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                    related_name='+', to='files.fileversion'),
         ),
         pgtrigger.migrations.AddTrigger(
             model_name='fileversion',
-            trigger=pgtrigger.compiler.Trigger(name='update_file_latest_version', sql=pgtrigger.compiler.UpsertTriggerSql(func='\n                    UPDATE files_file\n                    SET latest_version_id = NEW.id\n                    WHERE id = NEW.file_id;\n                ', hash='f1288db8b82f7448baf73b00ae85b11f6dfb5cfb', operation='INSERT', pgid='pgtrigger_update_file_latest_version_f859b', table='files_fileversion', when='AFTER')),
+            trigger=pgtrigger.compiler.Trigger(name='update_file_latest_version',
+                                               sql=pgtrigger.compiler.UpsertTriggerSql(
+                                                   func='\n                    UPDATE files_file\n                    SET latest_version_id = NEW.id\n                    WHERE id = NEW.file_id;\n                ',
+                                                   hash='f1288db8b82f7448baf73b00ae85b11f6dfb5cfb', operation='INSERT',
+                                                   pgid='pgtrigger_update_file_latest_version_f859b',
+                                                   table='files_fileversion', when='AFTER')),
         ),
     ]
